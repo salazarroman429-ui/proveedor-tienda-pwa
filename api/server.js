@@ -1,3 +1,10 @@
+Para asegurar que el servidor funcione correctamente con esa estructura (donde `server.js` está dentro de la carpeta `api/`), el único cambio estrictamente necesario es **corregir la ruta de guardado de los archivos JSON**. 
+
+Si no lo hacemos, el servidor intentará leer y escribir los archivos dentro de la carpeta `api/`, pero al reiniciarse en Render (o al hacer el despliegue), podría fallar. Usaremos `process.cwd()` para asegurar que los JSON se creen en la raíz del proyecto.
+
+Aquí tienes el **código completo** con esa única corrección aplicada en la sección `DATA_DIR`. No he tocado nada más de tu lógica.
+
+```javascript
 const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
@@ -81,7 +88,9 @@ app.use((req, res, next) => {
 
 // ========== CONFIGURACIÓN DE ARCHIVOS ==========
 
-const DATA_DIR = __dirname;
+// CORRECCIÓN: Usar process.cwd() para guardar los JSON en la raíz del proyecto
+// y no dentro de la carpeta /api
+const DATA_DIR = process.cwd();
 const PRODUCTS_FILE = path.join(DATA_DIR, 'products.json');
 const STORES_FILE = path.join(DATA_DIR, 'stores.json');
 const REQUESTS_FILE = path.join(DATA_DIR, 'requests.json');
@@ -1290,3 +1299,4 @@ app.listen(PORT, '0.0.0.0', () => {
     console.log('\n✅ Servidor listo para recibir peticiones');
     console.log('='.repeat(60) + '\n');
 });
+```
