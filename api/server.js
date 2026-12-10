@@ -81,9 +81,8 @@ app.use((req, res, next) => {
 
 // ========== CONFIGURACIÓN DE ARCHIVOS ==========
 
-// CORRECCIÓN: Usar process.cwd() para guardar los JSON en la raíz del proyecto
-// y no dentro de la carpeta /api
-const DATA_DIR = process.cwd();
+// CORRECCIÓN CLAVE: Subimos un nivel desde /api usando '..' para guardar en la raíz
+const DATA_DIR = path.join(__dirname, '..'); 
 const PRODUCTS_FILE = path.join(DATA_DIR, 'products.json');
 const STORES_FILE = path.join(DATA_DIR, 'stores.json');
 const REQUESTS_FILE = path.join(DATA_DIR, 'requests.json');
